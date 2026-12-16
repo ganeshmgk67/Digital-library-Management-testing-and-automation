@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - Digital Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard" data-role="user">
+  <header class="navbar">
+    <a class="brand" id="brandLink" href="dashboard.html">Digital Library</a>
+    <nav class="nav-links">
+      <a id="navDashboard" href="dashboard.html" aria-current="page">Dashboard</a>
+      <a id="navBooks" href="books.html">Books</a>
+      <a id="navMyBooks" href="my-books.html">My Books</a>
+      <button type="button" class="btn btn-light btn-small" id="logoutBtn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container dashboard-layout">
+    <section class="dashboard-main">
+      <header class="dashboard-intro">
+        <p class="eyebrow">Your reading space</p>
+        <h1 id="welcomeUser">Welcome</h1>
+        <p class="dashboard-copy">Search the catalogue, find something new, and keep track of the books you have with you.</p>
+      </header>
+
+      <div id="dashboardError" class="message error" role="alert" hidden></div>
+
+      <section class="card dashboard-search-panel">
+        <div>
+          <p class="eyebrow">Discover</p>
+          <h2>Find a book</h2>
+          <p class="muted">Search by title, author, category, or ISBN.</p>
+        </div>
+        <form id="quickSearchForm" class="search-form" novalidate>
+          <input type="text" id="searchInput" name="searchInput" placeholder="Try an author or a title" aria-label="Search books">
+          <button type="submit" id="searchBtn" class="btn">Search catalogue</button>
+        </form>
+      </section>
+
+      <section class="dashboard-actions" aria-label="Library shortcuts">
+        <div>
+          <p class="eyebrow">Reading list</p>
+          <h2>Books currently with you</h2>
+          <p class="muted">Review due dates and return a book when you are finished.</p>
+        </div>
+        <button type="button" id="myBooksBtn" class="btn btn-outline">View My Books</button>
+      </section>
+    </section>
+
+    <aside class="dashboard-sidebar" aria-label="Library summary">
+      <div class="sidebar-heading">
+        <p class="eyebrow">At a glance</p>
+        <h2>Library overview</h2>
+      </div>
+      <section class="stats dashboard-stats" id="dashboardStats">
+        <div class="stat-card">
+          <span class="stat-label">Available books</span>
+          <span class="stat-value" id="availableBooksCount">-</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Books I have borrowed</span>
+          <span class="stat-value" id="borrowedBooksCount">-</span>
+        </div>
+      </section>
+      <p class="sidebar-note">Your borrowing details are always available in <a href="my-books.html">My Books</a>.</p>
+    </aside>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/books.js"></script>
+</body>
+</html>

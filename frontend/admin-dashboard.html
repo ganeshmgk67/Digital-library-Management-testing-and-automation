@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard - Digital Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="admin-dashboard" data-role="admin">
+  <header class="navbar">
+    <a class="brand" id="brandLink" href="admin-dashboard.html">Digital Library Admin</a>
+    <nav class="nav-links">
+      <a id="navAdminDashboard" href="admin-dashboard.html" aria-current="page">Dashboard</a>
+      <a id="manageBooksLink" href="manage-books.html">Manage Books</a>
+      <a id="manageUsersLink" href="manage-users.html">Manage Users</a>
+      <a id="borrowRecordsLink" href="borrow-records.html">Borrow Records</a>
+      <button type="button" class="btn btn-light btn-small" id="adminLogoutBtn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1 id="adminHeading">Admin Dashboard</h1>
+
+    <div id="adminDashboardError" class="message error" role="alert" hidden></div>
+
+    <section class="stats" id="adminStats">
+      <div class="stat-card">
+        <span class="stat-label">Total books</span>
+        <span class="stat-value" id="totalBooks">-</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Available books</span>
+        <span class="stat-value" id="availableBooks">-</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Borrowed books</span>
+        <span class="stat-value" id="borrowedBooks">-</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total users</span>
+        <span class="stat-value" id="totalUsers">-</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total borrowing records</span>
+        <span class="stat-value" id="totalRecords">-</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

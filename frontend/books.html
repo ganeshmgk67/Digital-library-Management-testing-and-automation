@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books - Digital Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="books" data-role="user">
+  <header class="navbar">
+    <a class="brand" id="brandLink" href="dashboard.html">Digital Library</a>
+    <nav class="nav-links">
+      <a id="navDashboard" href="dashboard.html">Dashboard</a>
+      <a id="navBooks" href="books.html" aria-current="page">Books</a>
+      <a id="navMyBooks" href="my-books.html">My Books</a>
+      <button type="button" class="btn btn-light btn-small" id="logoutBtn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Books</h1>
+      <span class="muted" id="resultCount"></span>
+    </div>
+
+    <section class="card">
+      <form id="bookSearchForm" class="search-form" novalidate>
+        <input type="text" id="bookSearch" name="bookSearch" placeholder="Search by title, author, category or ISBN" aria-label="Search books">
+        <button type="submit" id="searchBtn" class="btn">Search</button>
+      </form>
+    </section>
+
+    <div id="searchMessage" class="message error" role="alert" hidden></div>
+    <div id="borrowMessage" class="message" role="status" hidden></div>
+
+    <section id="bookList" class="book-grid"></section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/borrow.js"></script>
+</body>
+</html>

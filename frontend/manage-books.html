@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manage Books - Digital Library Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="manage-books" data-role="admin">
+  <header class="navbar">
+    <a class="brand" id="brandLink" href="admin-dashboard.html">Digital Library Admin</a>
+    <nav class="nav-links">
+      <a id="navAdminDashboard" href="admin-dashboard.html">Dashboard</a>
+      <a id="manageBooksLink" href="manage-books.html" aria-current="page">Manage Books</a>
+      <a id="manageUsersLink" href="manage-users.html">Manage Users</a>
+      <a id="borrowRecordsLink" href="borrow-records.html">Borrow Records</a>
+      <button type="button" class="btn btn-light btn-small" id="adminLogoutBtn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Manage Books</h1>
+
+    <div id="bookMessage" class="message" role="status" hidden></div>
+
+    <section class="card">
+      <h2 id="formTitle">Add Book</h2>
+      <form id="bookForm" novalidate>
+        <input type="hidden" id="bookId" value="">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" name="title">
+          </div>
+          <div class="form-group">
+            <label for="author">Author</label>
+            <input type="text" id="author" name="author">
+          </div>
+          <div class="form-group">
+            <label for="isbn">ISBN</label>
+            <input type="text" id="isbn" name="isbn">
+          </div>
+          <div class="form-group">
+            <label for="category">Category</label>
+            <input type="text" id="category" name="category">
+          </div>
+          <div class="form-group">
+            <label for="publishedYear">Published Year</label>
+            <input type="number" id="publishedYear" name="publishedYear">
+          </div>
+          <div class="form-group">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" name="quantity">
+          </div>
+          <div class="form-group full">
+            <label for="description">Description</label>
+            <textarea id="description" name="description"></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit" id="addBookBtn" class="btn">Add Book</button>
+          <button type="submit" id="updateBookBtn" class="btn" hidden>Update Book</button>
+          <button type="button" id="cancelEditBtn" class="btn btn-outline" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card confirm-box" id="deleteConfirm" role="alertdialog" aria-labelledby="deleteConfirmText" hidden>
+      <p id="deleteConfirmText"></p>
+      <div class="actions">
+        <button type="button" id="confirmDeleteBtn" class="btn btn-danger">Yes, delete</button>
+        <button type="button" id="cancelDeleteBtn" class="btn btn-outline">Cancel</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <form id="adminSearchForm" class="search-form" novalidate>
+        <input type="text" id="adminSearch" name="adminSearch" placeholder="Search by title, author or ISBN" aria-label="Search books">
+        <button type="submit" id="adminSearchBtn" class="btn">Search</button>
+      </form>
+    </section>
+
+    <div class="table-wrap">
+      <table id="booksTable">
+        <thead>
+          <tr>
+            <th>Title</th><th>Author</th><th>ISBN</th><th>Category</th>
+            <th>Year</th><th>Quantity</th><th>Available</th><th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="booksTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

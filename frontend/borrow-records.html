@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Borrow Records - Digital Library Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="borrow-records" data-role="admin">
+  <header class="navbar">
+    <a class="brand" id="brandLink" href="admin-dashboard.html">Digital Library Admin</a>
+    <nav class="nav-links">
+      <a id="navAdminDashboard" href="admin-dashboard.html">Dashboard</a>
+      <a id="manageBooksLink" href="manage-books.html">Manage Books</a>
+      <a id="manageUsersLink" href="manage-users.html">Manage Users</a>
+      <a id="borrowRecordsLink" href="borrow-records.html" aria-current="page">Borrow Records</a>
+      <button type="button" class="btn btn-light btn-small" id="adminLogoutBtn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Borrow Records</h1>
+
+    <div id="recordsMessage" class="message error" role="alert" hidden></div>
+
+    <div class="table-wrap">
+      <table id="recordsTable">
+        <thead>
+          <tr><th>User</th><th>Book</th><th>Borrow Date</th><th>Due Date</th><th>Return Date</th><th>Status</th></tr>
+        </thead>
+        <tbody id="recordsTableBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

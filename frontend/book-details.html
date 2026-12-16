@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book Details - Digital Library</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="book-details" data-role="user">
+  <header class="navbar">
+    <a class="brand" id="brandLink" href="dashboard.html">Digital Library</a>
+    <nav class="nav-links">
+      <a id="navDashboard" href="dashboard.html">Dashboard</a>
+      <a id="navBooks" href="books.html" aria-current="page">Books</a>
+      <a id="navMyBooks" href="my-books.html">My Books</a>
+      <button type="button" class="btn btn-light btn-small" id="logoutBtn">Logout</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <p><a id="backToBooks" href="books.html">&larr; Back to books</a></p>
+
+    <div id="bookError" class="message error" role="alert" hidden></div>
+    <div id="borrowMessage" class="message" role="status" hidden></div>
+
+    <section class="card" id="bookDetails" hidden>
+      <h1 id="bookTitle"></h1>
+
+      <dl class="details-list">
+        <dt>Author</dt>
+        <dd id="bookAuthor"></dd>
+        <dt>ISBN</dt>
+        <dd id="bookIsbn"></dd>
+        <dt>Category</dt>
+        <dd id="bookCategory"></dd>
+        <dt>Published year</dt>
+        <dd id="bookYear"></dd>
+        <dt>Description</dt>
+        <dd id="bookDescription"></dd>
+        <dt>Availability</dt>
+        <dd><span id="bookAvailability" class="badge"></span></dd>
+      </dl>
+
+      <p id="unavailableMessage" class="message error" hidden>Currently Unavailable</p>
+
+      <button type="button" id="borrowBtn" class="btn">Borrow</button>
+    </section>
+  </main>
+
+  <script src="js/auth.js"></script>
+  <script src="js/books.js"></script>
+  <script src="js/borrow.js"></script>
+</body>
+</html>

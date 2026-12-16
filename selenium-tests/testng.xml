@@ -1,0 +1,24 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Digital Library Test Suite" verbose="1">
+
+    <!--
+        All test classes run inside one <test> block with preserve-order="true"
+        so that they execute in the listed sequence. Within each class, @Test
+        methods are ordered by the 'priority' attribute (lower runs first).
+
+        PREREQUISITE: the backend server must be running on http://localhost:3000
+        and the database should be freshly seeded (npm run reset-db).
+    -->
+
+    <test name="Digital Library Functional Tests" preserve-order="true">
+        <classes>
+            <class name="com.digitallibrary.tests.RegistrationTest"/>
+            <class name="com.digitallibrary.tests.LoginTest"/>
+            <class name="com.digitallibrary.tests.BookSearchTest"/>
+            <class name="com.digitallibrary.tests.BorrowTest"/>
+            <class name="com.digitallibrary.tests.ReturnTest"/>
+            <class name="com.digitallibrary.tests.AdminTest"/>
+        </classes>
+    </test>
+
+</suite>
