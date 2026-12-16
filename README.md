@@ -37,6 +37,8 @@ db: {
 },
 ```
 
+For hosted MySQL providers that require TLS, set the `DB_SSL` environment variable to `true`.
+
 ### Step 2 - Install dependencies
 
 ```bash

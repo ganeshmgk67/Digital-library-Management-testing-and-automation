@@ -11,7 +11,8 @@ module.exports = {
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || 'password',
-    database: process.env.DB_NAME || 'digital_library'
+    database: process.env.DB_NAME || 'digital_library',
+    ssl: process.env.DB_SSL === 'true'
   },
 
   // Fixed demo admin account (kept here, NOT in the frontend code).
